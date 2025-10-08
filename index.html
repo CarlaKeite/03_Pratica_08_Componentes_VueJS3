@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista com v-bind:key</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <style>
+    .item {
+      padding: 10px;
+      margin: 8px auto;
+      width: 300px;
+      background-color: #f1f8e9;
+      border: 1px solid #8bc34a;
+      border-radius: 4px;
+      text-align: center;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <item-component
+      v-for="fruta in frutas"
+      :key="fruta.id"
+      :nome="fruta.nome"
+    />
+  </div>
+
+  <script>
+    const ItemComponent = {
+      props: ['nome'],
+      template: `<div class="item">{{ nome }}</div>`
+    };
+
+    const app = Vue.createApp({
+      data() {
+        return {
+          frutas: [
+            { id: 1, nome: 'Maçã' },
+            { id: 2, nome: 'Banana' },
+            { id: 3, nome: 'Pera' },
+            { id: 4, nome: 'Uva' }
+          ]
+        };
+      }
+    });
+
+    app.component('item-component', ItemComponent);
+    app.mount('#app');
+  </script>
+</body>
+</html>
